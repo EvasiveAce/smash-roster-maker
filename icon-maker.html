@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Super Smash Bros. Icon Maker</title>
+    <meta name="description" content="Make a custom Smash-style roster icon!">
+    <meta name="theme-color" content="#222222">
+    <meta name="color-scheme" content="dark">
+    <link rel="canonical" href="https://EvasiveAce.github.io/smash-roster-maker/icon-maker.html">
+    <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Super Smash Bros. Roster Maker">
+    <meta property="og:title" content="Super Smash Bros. Icon Maker">
+    <meta property="og:description" content="Make a custom Smash-style roster icon!">
+    <meta property="og:url" content="https://EvasiveAce.github.io/smash-roster-maker/icon-maker.html">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Icon Maker - Super Smash Bros. Roster Maker">
+    <meta name="twitter:description" content="Make a custom Smash-style roster icon!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bangers&family=Bebas+Neue&family=Fredoka:wght@700&family=Montserrat:wght@900&family=Oswald:wght@700&family=Press+Start+2P&family=Russo+One&display=swap">
+    <link rel="stylesheet" href="static/base.css">
+    <link rel="stylesheet" href="static/icon.css">
+</head>
+<body>
+
+    <noscript>
+        <p class="subtitle">This tool needs JavaScript. Please turn it on and reload the page.</p>
+    </noscript>
+
+    <header class="site-header">
+        <img class="logo" src="static/smash-logo.png" alt="Super Smash Bros.">
+        <h1>Icon Maker</h1>
+    </header>
+
+    <p class="subtitle">
+        Make your own roster icon: add a picture, position it, type a name,
+        then download it or send it to the Newcomers tab.
+        <a class="site-link" href="index.html">Back to the Roster Maker</a>
+    </p>
+
+    <main class="maker">
+
+        <section class="panel preview-panel">
+            <div class="stage" id="stage">
+                <canvas id="view"></canvas>
+
+                <div class="empty-hint">
+                    <div>
+                        <span class="mouse-only">Click or drop a picture here</span>
+                        <span class="touch-only">Tap here to choose a picture</span>
+                        <br>
+                        <small class="mouse-only">or paste one with Ctrl+V</small>
+                    </div>
+                </div>
+            </div>
+
+            <p class="hint">
+                <span class="mouse-only">Drag the picture to move it. Scroll the mouse wheel to zoom.</span>
+                <span class="touch-only">Drag the picture to move it. Pinch to zoom.</span>
+            </p>
+        </section>
+
+        <section class="panel controls-panel">
+
+            <h2>1. Picture</h2>
+
+            <div class="btn-row">
+                <button type="button" class="pill-btn" id="chooseBtn">Choose image</button>
+                <button type="button" id="removeBtn" disabled>Remove</button>
+            </div>
+
+            <label class="slider">
+                Zoom <output id="zoomValue">100%</output>
+                <input type="range" id="zoom" min="10" max="800" value="100" disabled>
+            </label>
+
+            <div class="btn-row">
+                <button type="button" id="fitBtn" disabled title="Show the whole picture">Fit</button>
+                <button type="button" id="fillBtn" disabled title="Cover the whole icon">Fill</button>
+                <button type="button" id="flipBtn" disabled title="Mirror the picture">Flip</button>
+            </div>
+
+            <h2>2. Name</h2>
+
+            <input type="text" id="name" maxlength="40" placeholder="e.g. Bowser Jr." autocomplete="off">
+
+            <label class="field">
+                Font
+                <select id="labelFont"></select>
+            </label>
+
+            <label class="check">
+                <input type="checkbox" id="showLabel" checked>
+                Show the name on the icon
+            </label>
+
+            <label class="check">
+                <input type="checkbox" id="caps" checked>
+                ALL CAPS
+            </label>
+
+            <div class="slider">
+                <div class="slider-head">
+                    <label for="labelSize">Text size</label>
+                    <output id="sizeValue">100%</output>
+                    <button type="button" class="reset-btn" id="resetSize" title="Back to 100%" disabled>Reset</button>
+                </div>
+                <input type="range" id="labelSize" min="50" max="150" value="100">
+            </div>
+
+            <div class="slider">
+                <div class="slider-head">
+                    <label for="labelLift">Text height</label>
+                    <output id="liftValue">0</output>
+                    <button type="button" class="reset-btn" id="resetLift" title="Back to 0" disabled>Reset</button>
+                </div>
+                <input type="range" id="labelLift" min="-6" max="24" value="0">
+            </div>
+
+            <div class="outputs">
+                <button type="button" class="pill-btn big" id="download">Download PNG</button>
+                <button type="button" class="pill-btn big" id="sendNewcomer">Add to Newcomers</button>
+            </div>
+
+            <p class="hint" id="status">
+                Saves a 164 x 134 PNG, the same size as the roster icons.
+                Newcomers are kept in this browser.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>
+            &copy; EvasiveAce 2026 &middot; Super Smash Bros. &copy; Nintendo 1999-2026 &middot;
+            <a href="https://github.com/EvasiveAce/smash-roster-maker/issues/new/choose">Report a bug or leave feedback</a>
+        </p>
+        <p>Unofficial, non-commercial fan project. Not affiliated with or endorsed by Nintendo.</p>
+    </footer>
+
+    <input type="file" id="file" accept="image/*" hidden>
+
+    <script src="static/shared.js"></script>
+    <script src="static/icon_maker.js"></script>
+</body>
+</html>

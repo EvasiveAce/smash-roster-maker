@@ -1,0 +1,283 @@
+.subtitle {
+    margin-bottom: 26px;
+}
+
+.maker {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 28px;
+    max-width: 1040px;
+    margin: 0 auto;
+}
+
+.panel {
+    padding: 20px 22px 22px;
+    border: 2px solid #4a4a4a;
+    border-radius: 18px;
+}
+
+.preview-panel {
+    flex: 1 1 420px;
+    max-width: 540px;
+}
+
+.controls-panel {
+    flex: 1 1 320px;
+    max-width: 420px;
+}
+
+.panel h2 {
+    margin: 18px 0 10px;
+    color: #f90;
+    font-size: 17px;
+}
+
+.panel h2:first-child {
+    margin-top: 0;
+}
+
+.stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 164 / 134;
+    border-radius: 6px;
+    overflow: hidden;
+    background: repeating-conic-gradient(#555 0 25%, #777 0 50%) 0 0 / 16px 16px;
+    cursor: pointer;
+    touch-action: pan-y; /* no picture yet, so the page can still scroll */
+    user-select: none;
+}
+
+.stage.has-image {
+    cursor: grab;
+    touch-action: none;
+}
+
+.stage.dragging {
+    cursor: grabbing;
+}
+
+.stage.over {
+    outline: 3px solid #f90;
+    outline-offset: -3px;
+}
+
+.stage canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.empty-hint {
+    position: absolute;
+    inset: 9% 7.5%;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    color: #ddd;
+    font-size: 16px;
+    line-height: 1.5;
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 4px;
+    pointer-events: none;
+}
+
+.empty-hint small {
+    color: #aaa;
+    font-size: 12px;
+}
+
+.stage.has-image .empty-hint {
+    display: none;
+}
+
+.hint {
+    margin: 12px 0 0;
+    text-align: center;
+    color: #999;
+    font-size: 12px;
+}
+
+.btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+button.on {
+    background: #f90;
+    color: #1a1000;
+}
+
+.pill-btn {
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: #f90;
+    color: #1a1000;
+    font-weight: bold;
+}
+
+.pill-btn:hover:not(:disabled) {
+    background: #ffad33;
+}
+
+.pill-btn.big {
+    flex: 1;
+    padding: 12px 16px;
+    font-size: 16px;
+}
+
+.outputs {
+    display: flex;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.slider {
+    display: block;
+    margin: 6px 0 12px;
+    font-size: 13px;
+    color: #ccc;
+}
+
+.slider output {
+    float: right;
+    color: #999;
+}
+
+.slider-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.slider-head label {
+    flex: 1;
+}
+
+.slider-head output {
+    float: none;
+}
+
+.reset-btn {
+    padding: 2px 9px;
+    font-size: 12px;
+}
+
+.slider input[type="range"] {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.field {
+    display: block;
+    margin: 0 0 8px;
+    font-size: 13px;
+    color: #ccc;
+}
+
+.field select {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 9px 11px;
+    border: 1px solid #555;
+    border-radius: 8px;
+    background: #2b2b2b;
+    color: #eee;
+    font-size: 15px;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 9px 11px;
+    margin-bottom: 8px;
+    border: 1px solid #555;
+    border-radius: 8px;
+    background: #2b2b2b;
+    color: #eee;
+    font-size: 15px;
+}
+
+input[type="color"] {
+    width: 44px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid #555;
+    border-radius: 6px;
+    background: none;
+}
+
+@media (max-width: 760px) {
+    .maker {
+        gap: 14px;
+    }
+
+    .preview-panel,
+    .controls-panel {
+        flex-basis: 100%;
+        max-width: none;
+    }
+
+    .panel {
+        padding: 14px;
+        border-radius: 14px;
+    }
+
+    /* keep the preview on screen while the sliders are used */
+    .preview-panel {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        padding-top: calc(10px + env(safe-area-inset-top, 0px));
+        background: #222;
+    }
+
+    .preview-panel .stage {
+        max-width: 280px;
+        margin: 0 auto;
+    }
+
+    .preview-panel .hint {
+        display: none;
+    }
+
+    .outputs {
+        flex-wrap: wrap;
+    }
+
+    .pill-btn.big {
+        min-width: 140px;
+        font-size: 15px;
+    }
+}
+
+@media (pointer: coarse) {
+    .btn-row button,
+    .reset-btn {
+        min-height: 40px;
+    }
+
+    .check {
+        padding: 5px 0;
+    }
+
+    .slider input[type="range"] {
+        height: 32px;
+    }
+}

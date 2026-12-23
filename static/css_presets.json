@@ -1,0 +1,66 @@
+{
+  "64": {
+    "label": "Super Smash Bros. (64)",
+    "cols": 6,
+    "fighters": [
+      "Luigi", "Mario", "Donkey Kong", "Link", "Samus", "CaptainFalcon", 
+      "Ness", "Yoshi", "Kirby", "Fox", "Pikachu", "Jigglypuff"
+    ]
+  },
+
+  "melee": {
+    "label": "Super Smash Bros. Melee",
+    "cols": 9,
+    "fighters": [
+      "DrMario", "Mario", "Luigi", "Bowser", "Peach", "Yoshi", "DonkeyKong", "CaptainFalcon", "Ganondorf",
+      "Falco", "Fox", "Ness", "IceClimbers", "Kirby", "Samus", "Zelda", "Link", "YoungLink",
+      "Pichu", "Pikachu", "Jigglypuff", "Mewtwo", "MrGameWatch", "Marth", "Roy"
+    ]
+  },
+
+  "brawl": {
+    "label": "Super Smash Bros. Brawl",
+    "cols": 9,
+    "fighters": [
+      "Mario", "DonkeyKong", "Link", "Samus", "Kirby", "Fox", "Pikachu", "Marth", "MrGameWatch",
+      "Luigi", "DiddyKong", "ZeldaSheik", "Pit", "MetaKnight", "Falco", "PokemonTrainer", "Ike", "Snake",
+      "Peach", "Yoshi", "Ganondorf", "IceClimbers", "KingDeDeDe", "Wolf", "Lucario", "Ness", "Sonic",
+      "Bowser", "Wario", "ToonLink", "ROB", "Olimar", "CaptainFalcon", "Jigglypuff", "Lucas", "Random"
+    ]
+  },
+
+  "wiiu": {
+    "label": "Super Smash Bros. for Wii U",
+    "rows": [
+      [
+        "Mario", "Luigi", "Peach", "Bowser", "Yoshi", "RosalinaLuma", "BowserJr", "Wario", "DonkeyKong", "DiddyKong", "MrGameWatch", "Little Mac"
+      ],
+      [
+        "Link", "Zelda", "Sheik", "Ganondorf", "ToonLink", "Samus", "ZeroSuitSamus", "Pit", "Palutena", "Marth", "Ike", "Robin"
+      ],
+      [
+        "Duck Hunt", "Kirby", "KingDeDeDe", "MetaKnight", "Fox", "Falco", "Pikachu", "Charizard", "Lucario", "Jigglypuff", "Greninja"
+      ],
+      [
+        "ROB", "Ness", "CaptainFalcon", "Villager", "Olimar", "WiiFitTrainer", "Shulk", "DrMario", "DarkPit", "Lucina", "PacMan"
+      ],
+      [
+        "MegaMan", "Sonic", "Mewtwo", "Lucas", "Roy", "Ryu", "Cloud", "Corrin", "Bayonetta", "Mii", "Random"
+      ]
+    ]
+  },
+
+  "ultimate": {
+    "label": "Super Smash Bros. Ultimate",
+    "cols": 13,
+    "fighters": [
+      "Mario", "DonkeyKong", "Link", "Samus", "DarkSamus", "Yoshi", "Kirby", "Fox", "Pikachu", "Luigi", "Ness", "CaptainFalcon", "Jigglypuff",
+      "Peach", "Daisy", "Bowser", "IceClimbers", "Sheik", "Zelda", "DrMario", "Pichu", "Falco", "Marth", "Lucina", "YoungLink", "Ganondorf", 
+      "Mewtwo", "Roy", "Chrom", "MrGameWatch", "MetaKnight", "Pit", "DarkPit", "ZeroSuitSamus", "Wario", "Snake", "Ike", "PokemonTrainer", "DiddyKong",
+      "Lucas", "Sonic", "KingDeDeDe", "Olimar", "Lucario", "ROB", "ToonLink", "Wolf", "Villager", "MegaMan", "WiiFitTrainer", "RosalinaLuma", "LittleMac",
+      "Greninja", "Palutena", "PacMan", "Robin", "Shulk", "BowserJr", "DuckHunt", "Ryu", "Ken", "Cloud", "Corrin", "Bayonetta", "Inkling",
+      "Ridley", "Simon", "Richter", "KingKRool", "Isabelle", "Incineroar", "PiranhaPlant", "Joker", "Hero", "BanjoKazooie", "Terry", "Byleth", "MinMin", 
+      "Steve", "Sephiroth", "PyraMythra", "Kazuya", "Sora", "Mii Brawler", "Mii Swordfighter", "Mii Gunner", "Random"
+    ]
+  }
+}

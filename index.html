@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Super Smash Bros. Roster Maker</title>
+    <meta name="description" content="Super Smash Bros. roster maker. Build your own character select screen!">
+    <meta name="theme-color" content="#222222">
+    <meta name="color-scheme" content="dark">
+    <link rel="canonical" href="https://EvasiveAce.github.io/smash-roster-maker/">
+    <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Super Smash Bros. Roster Maker">
+    <meta property="og:title" content="Super Smash Bros. Roster Maker">
+    <meta property="og:description" content="Super Smash Bros. roster maker. Build your own character select screen!">
+    <meta property="og:url" content="https://EvasiveAce.github.io/smash-roster-maker/">
+    <meta name="twitter:title" content="Super Smash Bros. Roster Maker">
+    <meta name="twitter:description" content="Super Smash Bros. roster maker. Build your own character select screen!">
+    <link rel="stylesheet" href="static/base.css">
+    <link rel="stylesheet" href="static/roster.css">
+</head>
+<body>
+
+    <noscript>
+        <p class="subtitle">This tool needs JavaScript. Please turn it on and reload the page.</p>
+    </noscript>
+
+    <header class="site-header">
+        <img class="logo" src="static/smash-logo.png" alt="Super Smash Bros.">
+        <h1>Roster Maker</h1>
+    </header>
+
+    <p class="subtitle">
+        Build and organize your Super Smash Bros. roster grid.
+        <a class="site-link" href="icon-maker.html">Make a custom icon</a>
+    </p>
+
+    <input type="file" id="file" accept="image/*" multiple hidden>
+
+    <div class="controls controls-main">
+        <label>
+            Columns
+            <input type="number" id="cols" value="20" min="1" max="100">
+        </label>
+
+        <label>
+            Rows
+            <input type="number" id="rows" value="10" min="1" max="100">
+        </label>
+
+        <button type="button" id="addEmpty">Add empty slot</button>
+        <button type="button" id="clearAll">Clear all</button>
+    </div>
+
+    <div class="controls">
+        <button type="button" id="export">Export PNG</button>
+        <button type="button" id="saveProject" title="Download this roster as a file">Save Roster</button>
+        <button type="button" id="loadProject" title="Open a saved roster file">Load Roster</button>
+        <button type="button" id="toggleCss" data-panel="cssPanel" aria-expanded="false" title="Fill the grid with a game's roster">Load a CSS</button>
+        <button type="button" id="toggleBg" data-panel="bgPanel" aria-expanded="false" title="One background for every slot">Background</button>
+
+        <span class="zoom-controls" role="group" aria-label="Zoom">
+            <button type="button" id="zoomOut" aria-label="Zoom out" title="Smaller icons">&minus;</button>
+            <button type="button" id="zoomFit" title="Fit the whole grid on screen">Fit</button>
+            <button type="button" id="zoomIn" aria-label="Zoom in" title="Bigger icons">+</button>
+        </span>
+
+        <span class="save-status" id="saveStatus"></span>
+    </div>
+
+    <div class="css-presets" id="cssPanel" hidden>
+        <span>Load a CSS:</span>
+        <button type="button" data-css="64" disabled>64</button>
+        <button type="button" data-css="melee" disabled>Melee</button>
+        <button type="button" data-css="brawl" disabled>Brawl</button>
+        <button type="button" data-css="wiiu" disabled>Wii U</button>
+        <button type="button" data-css="ultimate" disabled>Ult</button>
+    </div>
+
+    <div class="bg-all" id="bgPanel" hidden>
+        <span>Background for all slots:</span>
+        <div class="menu-seg" id="allMode">
+            <button type="button" data-mode="none">None</button>
+            <button type="button" data-mode="solid">Solid</button>
+            <button type="button" data-mode="gradient">Gradient</button>
+        </div>
+        <div class="menu-colors" id="allColors" hidden>
+            <input type="color" id="allC1" value="#2a6fdb" title="Color">
+            <input type="color" id="allC2" value="#8e2de2" title="Second color" hidden>
+            <select id="allAngle" title="Direction" hidden>
+                <option value="180">Top to bottom</option>
+                <option value="90">Left to right</option>
+                <option value="135">Diagonal down</option>
+                <option value="45">Diagonal up</option>
+            </select>
+        </div>
+        <button type="button" id="allClear" disabled title="Remove each slot's own background so every slot follows this one">Reset individual backgrounds</button>
+    </div>
+
+    <div class="stage">
+        <div id="grid"></div>
+    </div>
+
+    <div class="tray-dock" id="trayDock">
+        <section class="tray" id="tray" aria-label="Roster tray">
+
+            <div class="tray-tabs" role="tablist">
+                <button type="button" class="tray-tab active" id="tabVeterans" data-tab="veterans" role="tab">Veterans</button>
+                <button type="button" class="tray-tab" id="tabNewcomers" data-tab="newcomers" role="tab">Newcomers</button>
+            </div>
+
+            <div class="tray-header">
+                <div class="tray-meta">
+                    <span class="tray-count" id="trayCount"></span>
+                    <span class="tray-hint">Drag an icon up into a slot, or click one to fill the next empty slot.</span>
+                </div>
+
+                <button type="button" class="tray-btn" id="trayFiltersBtn" aria-expanded="false">Filters</button>
+                <button type="button" class="tray-btn" id="trayToggle">Hide</button>
+            </div>
+
+            <div class="tray-filters">
+                <input type="search" id="traySearch" placeholder="Search fighters..." autocomplete="off">
+
+                <label>
+                    <input type="checkbox" id="trayHidePlaced">
+                    Hide placed icons
+                </label>
+
+                <label>
+                    <input type="checkbox" id="trayEchoOnly">
+                    Echo fighters only
+                </label>
+            </div>
+
+            <div class="tray-body" id="trayBody"></div>
+
+        </section>
+        
+        <footer class="site-footer">
+            <p>
+                &copy; EvasiveAce 2026 &middot; Super Smash Bros. &copy; Nintendo 1999-2026 &middot;
+                <a href="https://github.com/EvasiveAce/smash-roster-maker/issues/new/choose">Report a bug or leave feedback</a>
+            </p>
+            <p>Unofficial, non-commercial fan project. Not affiliated with or endorsed by Nintendo.</p>
+        </footer>
+    </div>
+
+    <div class="slot-menu" id="slotMenu" hidden>
+        <div class="menu-actions">
+            <button type="button" id="menuUpload" class="menu-empty">Upload image</button>
+            <button type="button" id="menuEcho" class="menu-filled">Echo</button>
+            <button type="button" id="menuRemove">Remove</button>
+        </div>
+
+        <div class="menu-section menu-filled">
+            <div class="menu-label">Background</div>
+            <div class="menu-seg" id="menuMode">
+                <button type="button" data-mode="default" id="menuModeDefault" title="Use the all-slots background" hidden>Default</button>
+                <button type="button" data-mode="none">None</button>
+                <button type="button" data-mode="solid">Solid</button>
+                <button type="button" data-mode="gradient">Gradient</button>
+            </div>
+            <div class="menu-colors" id="menuColors" hidden>
+                <input type="color" id="menuC1" value="#2a6fdb" title="Color">
+                <input type="color" id="menuC2" value="#8e2de2" title="Second color" hidden>
+                <select id="menuAngle" title="Direction" hidden>
+                    <option value="180">Top to bottom</option>
+                    <option value="90">Left to right</option>
+                    <option value="135">Diagonal down</option>
+                    <option value="45">Diagonal up</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <script src="static/shared.js"></script>
+    <script src="static/app.js"></script>
+    <script src="static/global_bg.js"></script>
+    <script src="static/slot_menu.js"></script>
+    <script src="static/tray.js"></script>
+    <script src="static/storage.js"></script>
+</body>
+</html>
