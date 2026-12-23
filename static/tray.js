@@ -415,6 +415,11 @@ function setTrayCollapsed(collapsed) {
     tray.classList.toggle("collapsed", collapsed);
     trayToggle.textContent = collapsed ? "Show" : "Hide";
     syncTrayPadding();
+ 
+    // remember the choice for next time. storage can be blocked
+    try {
+        localStorage.setItem("trayCollapsed", collapsed ? "1" : "0");
+    } catch {}
 }
 
 trayToggle.addEventListener("click", () => {
@@ -597,4 +602,7 @@ document.querySelectorAll("[data-css]").forEach((button) => {
 
 window.addEventListener("resize", syncTrayPadding);
 syncTrayPadding();
-loadTray();
+try {
+    if (localStorage.getItem("trayCollapsed") === "1") setTrayCollapsed(true);
+} catch {}
+const trayReady = loadTray();

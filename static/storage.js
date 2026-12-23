@@ -333,8 +333,13 @@
         }
 
         if (!saved) {
-            status("Your roster is saved automatically in this browser.");
+            // first visit: hide the tray and start with the Ultimate roster
+            setTrayCollapsed(true);
+            await trayReady;
+            if (!hasImages() && trayItems.length) await applyCssPreset("ultimate");
             restoreDone = true;
+            status("Your roster is saved automatically in this browser.");
+            if (hasImages()) scheduleSave();
             return;
         }
 
