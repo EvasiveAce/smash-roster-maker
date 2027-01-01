@@ -427,14 +427,47 @@ fontSelect.addEventListener("change", () => {
     ensureFont().then(redraw);
 });
 
+// a picture used at its real size (like a 146 x 116 one from Photoshop) is
+// copied straight onto the icon, so it isn't enlarged and shrunk again
+
+// main reason is previous photoshop images are now able to copy and port directly
+// without quality loss, purely for my use
+function renderActualSize() {
+    const output = document.createElement("canvas");
+    output.width = ICON_W;
+    output.height = ICON_H;
+    const ctx = output.getContext("2d");
+
+    const w = state.img.naturalWidth;
+    const h = state.img.naturalHeight;
+    // whole pixels only, half pixels look blurry
+    const left = Math.round(state.x - w / 2);
+    const top = Math.round(state.y - h / 2);
+
+    ctx.save();
+    ctx.translate(left + w / 2, top + h / 2);
+    if (state.flip) ctx.scale(-1, 1);
+    ctx.drawImage(state.img, -w / 2, -h / 2);
+    ctx.restore();
+
+    drawFrame(ctx);
+
+    // the name is still drawn at 4x and halved, same as other icons
+    const label = document.createElement("canvas");
+    label.width = view.width;
+    label.height = view.height;
+    const labelCtx = label.getContext("2d");
+    labelCtx.scale(SUPERSAMPLE, SUPERSAMPLE);
+    drawLabel(labelCtx);
+    ctx.drawImage(shrink(label), 0, 0);
+
+    return output;
+}
 
 // halve the 4x canvas until it's 164x134, looks sharper than one big shrink
-function renderOutputCanvas() {
-    drawIcon(viewCtx, SUPERSAMPLE);
-
-    let source = view;
-    let w = view.width;
-    let h = view.height;
+function shrink(source) {
+    let w = source.width;
+    let h = source.height;
 
     while (w / 2 >= ICON_W) {
         w = Math.round(w / 2);
@@ -450,6 +483,13 @@ function renderOutputCanvas() {
         source = step;
     }
     return source;
+}
+
+function renderOutputCanvas() {
+    if (state.img && Math.abs(state.scale - 1) < 0.001) return renderActualSize();
+
+    drawIcon(viewCtx, SUPERSAMPLE);
+    return shrink(view);
 }
 
 async function iconBlob() {
